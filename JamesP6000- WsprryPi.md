@@ -22,20 +22,20 @@ Band   Relay ID   GPIO pins
 **Installing the software:**
 
 **Move to the Project directory:**
-> cd Projects
+\> cd Projects
 
 **Get the WsprryPi software:**
-> git clone https://github.com/JamesP6000/WsprryPi.git
+\> git clone https://github.com/JamesP6000/WsprryPi.git
 
 **Move to the WsprryPi directory:**
-> cd WsprryPi
+\> cd WsprryPi
 
 **Build and install the software:**
-> make
-> sudo make install
+\> make
+\> sudo make install
 
 **Run the program to test the installation:**
-> wspr – help
+\> wspr – help
 
 Feel free to play with the transmission side. The help should be sufficient to figure out the correct commands. Select the
 appropriate filter, manually if using the SotaBeams board, attach an antenna and try a few TX cycles. Checkout WSPRNet to

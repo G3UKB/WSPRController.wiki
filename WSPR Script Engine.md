@@ -25,7 +25,7 @@ Comment lines start with a # and may be interspersed freely in the script. Blank
 
 The following is an extract from the source code describing the command reportoir of the script engine.
 
-=============================================================================================================================
+***
     Command lines are of this form:
         Major command: [Params | Minor command] [param, param, ...]
         Minor command/params are comma separated
@@ -112,11 +112,11 @@ The following is an extract from the source code describing the command reportoi
                 IF, gain                \# Set the FCDPro+ IF gain, 0-59 dB.
                 STATUS                  \# Show status
 
-=============================================================================================================================
+***
 
 ## Example Script
 
-=============================================================================================================================
+***
 MSG: Starting WSPR script
 
 MSG: Initialise WSPR program
@@ -221,7 +221,7 @@ MSG:
 
 ENDSEQ:
 COMPLETE:
-==============================================================================================================================
+***
 
 Lets take a walk through this file as it does contain a good cross-section of commands.
 
