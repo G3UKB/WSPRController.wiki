@@ -4,7 +4,7 @@ The Wiki pages provide build and installation instructions for the programs comp
 The target for this system is the RPi 3. Other required hardware is a FunCubeDonglePro+ and a set of Low Pass Filters for the
 bands of interest. Filter switching if required can be achieved by a relay board driven from the RPi digital I/O pins.
 
-Following pages are split into the following topics.
+Subsequent pages are split into the following topics.
 
 1. Preparing the RPi.
 2. Building, installing annd running K1JT WSPR program.
