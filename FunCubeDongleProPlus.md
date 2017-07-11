@@ -11,27 +11,27 @@ FCD.
 **Install dependencies:**
 sudo apt-get install libusb-1.0-0-dev
 
-Set up dev rules for Funcube dongle pro and pro+
-> wget https://raw.github.com/csete/qthid/master/funcube-dongle.rules
-> sudo cp funcube-dongle.rules /etc/udev/rules.d/
-> wget https://raw.github.com/csete/qthid/fcdpp/funcube-dongle-proplus.rules
-> sudo cp funcube-dongle-proplus.rules /etc/udev/rules.d/
+Set up dev rules for Funcube dongle pro and pro+  
+\> wget https://raw.github.com/csete/qthid/master/funcube-dongle.rules  
+\> sudo cp funcube-dongle.rules /etc/udev/rules.d/  
+\> wget https://raw.github.com/csete/qthid/fcdpp/funcube-dongle-proplus.rules  
+\> sudo cp funcube-dongle-proplus.rules /etc/udev/rules.d/  
 
-**Move to the Projects directory:**
->cd Projects
+**Move to the Projects directory:**  
+\>cd Projects  
 
-**Get the fcdctl source:**
->git clone https://github.com/csete/fcdctl.git fcdctl
+**Get the fcdctl source:**  
+\>git clone https://github.com/csete/fcdctl.git fcdctl
 
-**Move to the fcdctl directory:**
->cd fcdctl
+**Move to the fcdctl directory:**  
+\>cd fcdctl  
 
-**Build fcdctl:**
->make fcdpp
+**Build fcdctl:**  
+\>make fcdpp  
 
-**Run fcdctl to establish correct installation:**
-Don't forget the ./ needed in Linux to run from the current directory.
->./fcdctl (should give usage)
+**Run fcdctl to establish correct installation:**  
+Don't forget the ./ needed in Linux to run from the current directory.  
+\>./fcdctl (should give usage)  
 
 # Updating the Firmware
 

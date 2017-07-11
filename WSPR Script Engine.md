@@ -8,11 +8,11 @@ possible permutations.
 Firstly to run a script file simply do the following. You may want to put this is a shell script so you can do a one click
 startup.
 
-Move to the Projects/WSPRController/python/controller directory:
->cd Projects/WSPRController/python/controller
+Move to the Projects/WSPRController/python/controller directory:  
+\> cd Projects/WSPRController/python/controller  
 
-Execute the program with a given script file:
->python3 wsprauto.py ../scripts/wspr-seq-1.txt
+Execute the program with a given script file:  
+\> python3 wsprauto.py ../scripts/wspr-seq-1.txt  
 
 There are two sample script files in the /scripts directory. One is a test script wspr-test.txt. This is a good file to try,
 especially for initial testing as it contains a set of commands for each category. All the commands are commented out except

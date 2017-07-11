@@ -29,10 +29,10 @@ a 16GB card. You can always expand the image using the RPi configurator once it 
 If you use Windows then Win32DiskImager does a good job and is easy to use. Browse the web for instructions for Linux or you
 can even use the RPi to image itself.
 After basic configuration, updates should be applied. Type the following into a command window. These may take a little while
-to cook.
+to cook.  
 
->sudo apt-get update
->sudo apt-get dist-upgrade
+\>sudo apt-get update  
+\>sudo apt-get dist-upgrade  
  
 It is much more convenient to be able to access your RPi by remote access from a PC rather than having a monitor, keyboard
 and mouse permanently attached, and essential if the RPI is to be deployed away from the operating position. If you run
@@ -40,9 +40,9 @@ Windows then Remote Desktop is probably the preferred method. Otherwise TightVNC
 you don't want a full desktop then SSH is the way to go.
 
 I presently run Remote Desktop from my Windows 10 PC and run xrdp on the RPi.
-To install xrdp type the following into a command window on the RPi.
+To install xrdp type the following into a command window on the RPi.  
 
->sudo apt-get install xrdp 
+\>sudo apt-get install xrdp   
 
 You can now connect from your PC (RPi may need a reboot) using either the computer name or the IP address. Depending on your
 network the computer name may or may not be recognised. This is where having a static IP address helps as otherwise you will
