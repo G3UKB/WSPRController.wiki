@@ -4,7 +4,7 @@ The FCDPro+ is controlled by HID (Human Interface Device) commands in the same w
 mouse are controlled. This means that no special device drivers are required. 
 
 In order to be able to configure the FCD it has to be sent appropriate commands using the HID interface. There are a few
-programs capable of doing this but I chose to use fcdctl [Ref:9]. This is the command line program that is integrated into
+programs capable of doing this but I chose to use fcdctl. This is the command line program that is integrated into
 WSPRController. There are a few steps to take in order to build the program and configure the HID interface rules for the
 FCD.
 
@@ -12,10 +12,10 @@ FCD.
 sudo apt-get install libusb-1.0-0-dev
 
 Set up dev rules for Funcube dongle pro and pro+
->wget https://raw.github.com/csete/qthid/master/funcube-dongle.rules
->sudo cp funcube-dongle.rules /etc/udev/rules.d/
->wget https://raw.github.com/csete/qthid/fcdpp/funcube-dongle-proplus.rules
->sudo cp funcube-dongle-proplus.rules /etc/udev/rules.d/
+> wget https://raw.github.com/csete/qthid/master/funcube-dongle.rules
+> sudo cp funcube-dongle.rules /etc/udev/rules.d/
+> wget https://raw.github.com/csete/qthid/fcdpp/funcube-dongle-proplus.rules
+> sudo cp funcube-dongle-proplus.rules /etc/udev/rules.d/
 
 **Move to the Projects directory:**
 >cd Projects
