@@ -24,7 +24,7 @@ there is a comment section which explains every command and it is useful to keep
 Comment lines start with a # and may be interspersed freely in the script. Blank lines are ignored.
 
 The following is an extract from the source code describing the command reportoir of the script engine.
-
+  
 ***
     Command lines are of this form:
         Major command: [Params | Minor command] [param, param, ...]
