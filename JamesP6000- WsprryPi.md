@@ -1,4 +1,4 @@
-* JamesP6000-WsprryPi - WSPR RPi Transmitter
+# JamesP6000-WsprryPi - WSPR RPi Transmitter
 
 For the TX side this option currently uses the JamesP6000 branch of WsprryPi. This clever piece of software uses the RPi PWM
 peripheral to time the frequency transitions. It outputs around 10mW (+10dBm) and if you have never tried such low power you
