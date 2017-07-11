@@ -30,87 +30,87 @@ The following is an extract from the source code describing the command reportoi
         Major command: [Params | Minor command] [param, param, ...]
         Minor command/params are comma separated
         
-    Comments start with \# in the first column and can only extend over one line.
+    Comments start with # in the first column and can only extend over one line.
         
     Command types:
       Control commands:
-        SEQ         \# Start a sequence
-        ENDSEQ      \# End of loop
-        TIME        \# Start a time banded section
-        ENDTIME     \# End a time banded section
-        PAUSE       \# Pause the script file
-        MSG         \# Output a message to the console
-        TIMESTAMP   \# Output a timestamp to the console
-        MODE:       \# Current mode and antenna
-        COMPLETE    \# Script complete
+        SEQ         # Start a sequence
+        ENDSEQ      # End of loop
+        TIME        # Start a time banded section
+        ENDTIME     # End a time banded section
+        PAUSE       # Pause the script file
+        MSG         # Output a message to the console
+        TIMESTAMP   # Output a timestamp to the console
+        MODE:       # Current mode and antenna
+        COMPLETE    # Script complete
       Hardware commands:
-        LPF         \# Commands related to the LPF filters
-        ANTENNA     \# Commands related to antenna switching
-        LOOP        \# Commands related to the loop switching and tuning
-        RADIO       \# CAT commands to external radios
+        LPF         # Commands related to the LPF filters
+        ANTENNA     # Commands related to antenna switching
+        LOOP        # Commands related to the loop switching and tuning
+        RADIO       # CAT commands to external radios
       Software commands:
-        WSPR        \# Commands related to WSPR
-        WSPRRYPI    \# Commands related to WsprryPi        
-        FCD         \# Commands related to the FunCubeDonglePro+
+        WSPR        # Commands related to WSPR
+        WSPRRYPI    # Commands related to WsprryPi        
+        FCD         # Commands related to the FunCubeDonglePro+
     
     Command lines:
       Control commands:
-        SEQ: n      \# Iterate to END n times. If n is -1 iterate for ever.
-        ENDSEQ:     \# Loopback to last SEQ while iteration < n
+        SEQ: n      # Iterate to END n times. If n is -1 iterate for ever.
+        ENDSEQ:     # Loopback to last SEQ while iteration < n
         TIME: start, end
-                    \# The commands banded by TIME and ENDTIME to be executed only between start, end time in hours
-                    \# 24 hour clock.
+                    # The commands banded by TIME and ENDTIME to be executed only between start, end time in hours
+                    # 24 hour clock.
         ENDTIME:     SKIP to ENDTIME if time criteria not met
-        PAUSE: n.n  \# Pause execution for n.n seconds
-        MSG: message\# Output the message
-        TIMESTAMP:  \# Output a timestamp
+        PAUSE: n.n  # Pause execution for n.n seconds
+        MSG: message# Output the message
+        TIMESTAMP:  # Output a timestamp
         MODE: TX|RX, antenna
-                    \# TX or RX on the antenna is imminent. Required to select correct frequency.
-        COMPLETE:   \# End of script
+                    # TX or RX on the antenna is imminent. Required to select correct frequency.
+        COMPLETE:   # End of script
       Hardware commands:
-        LPF: band   \# Where band is LPF-160/LPF-80/LPF-40 etc. Mapping is involved to relay activation.
+        LPF: band   # Where band is LPF-160/LPF-80/LPF-40 etc. Mapping is involved to relay activation.
         ANTENNA: SWITCH, source, dest
-                    \# Sets up a route between an antenna and a destination TX or RX capability.
-                    \# e.g. 160-80m-loop, FCDPro+. Mapping is involved to relay activation.
-                    \# see defs.py ANTENNA_TO_INTERNAL for antenna constants
+                    # Sets up a route between an antenna and a destination TX or RX capability.
+                    # e.g. 160-80m-loop, FCDPro+. Mapping is involved to relay activation.
+                    # see defs.py ANTENNA_TO_INTERNAL for antenna constants
         ANTENNA: SWR
-                    \# Checks current antenna SWR using the VNA.
+                    # Checks current antenna SWR using the VNA.
         LOOP: INIT, % low_setpoint, % high_setpoint, % motor_speed, driver max speed_factor
-                    \# Initialise the loop tuner with offsets etc
+                    # Initialise the loop tuner with offsets etc
         LOOP: BAND, antenna, extension
-                    \# Switch the loop to band, and extend the actuator to % extension.
-                    \# see defs.py ANTENNA_TO_LOOP_INTERNAL for antenna constants
+                    # Switch the loop to band, and extend the actuator to % extension.
+                    # see defs.py ANTENNA_TO_LOOP_INTERNAL for antenna constants
         LOOP: ADJUST
-                    \# Micro-adjust tuning for lowest SWR using VNA
+                    # Micro-adjust tuning for lowest SWR using VNA
         RADIO:  CAT, radio, com_port, baud_rate
-                    \# Supported radios IC7100 | FT817, baud-rate. Must be executed to initiate CAT control.
+                    # Supported radios IC7100 | FT817, baud-rate. Must be executed to initiate CAT control.
                 BAND, MHz
-                    \# Set the radio frequency to the WSPR frequency for BAND using CAT
+                    # Set the radio frequency to the WSPR frequency for BAND using CAT
                 MODE, LSB|USB|...
-                    \# Set the radio mode using CAT
+                    # Set the radio mode using CAT
       Software commands:
-        WSPR:   INVOKE                  \# Invoke WSPR if not running. Must be running before any other WSPR command.
-                RESET                   \# Reset
-                IDLE, on|off            \# Set idle on/off, i.e stop RX/TX
-                BAND, B_160 etc ...     \# Set band for reporting
-                TX, on|off              \# Set TX to 20% or 0%
-                POWER, nn.nn, nn.nn     \# Available, required. Adjust power output when using external radio TX
-                CYCLES, n               \# Wait for n receive cycles
-                SPOT, on|off            \# Set spotting on/off.
-        WSPRRY: WSPRRY_OPTIONS, option_list    \# Selection of -p -s -f -r -x -o -t -n. Must be set before START.
-                WSPRRY_CALLSIGN, callsign      \# Set callsign for tx data. Must be set before START.
-                WSPRRY_LOCATOR, locator        \# Set locator for tx data. Must be set before START.
-                WSPRRY_PWR, power              \# Set Tx power in dBm for tx data. Must be set before START.
-                WSPRRY_START, f1, f2, f3, ...  \# Start WsprryPi with the given frequency sequence and settings.
-                WSPRRY_WAIT                    \# Wait for WsprryPi to terminate
-                WSPRRY_KILL                    \# Uncerimoneously kill WsprryPi (this may not work on Windows)
-                WSPRRY_STOP                    \# Stop WsprryPI if running.
-        FCD:                            \# Set FCDPro+ attributes using fcdctl program
-                BAND, band              \# Set the FCDPro+ frequency to the WSPR band + IF offset.
-                LNA, gain               \# Set the FCDPro+ LNA gain, 0 == off, 1 == on.
-                MIXER, gain             \# Set the FCDPro+ MIXER gain, 0 == off, 1 == on.
-                IF, gain                \# Set the FCDPro+ IF gain, 0-59 dB.
-                STATUS                  \# Show status
+        WSPR:   INVOKE                  # Invoke WSPR if not running. Must be running before any other WSPR command.
+                RESET                   # Reset
+                IDLE, on|off            # Set idle on/off, i.e stop RX/TX
+                BAND, B_160 etc ...     # Set band for reporting
+                TX, on|off              # Set TX to 20% or 0%
+                POWER, nn.nn, nn.nn     # Available, required. Adjust power output when using external radio TX
+                CYCLES, n               # Wait for n receive cycles
+                SPOT, on|off            # Set spotting on/off.
+        WSPRRY: WSPRRY_OPTIONS, option_list    # Selection of -p -s -f -r -x -o -t -n. Must be set before START.
+                WSPRRY_CALLSIGN, callsign      # Set callsign for tx data. Must be set before START.
+                WSPRRY_LOCATOR, locator        # Set locator for tx data. Must be set before START.
+                WSPRRY_PWR, power              # Set Tx power in dBm for tx data. Must be set before START.
+                WSPRRY_START, f1, f2, f3, ...  # Start WsprryPi with the given frequency sequence and settings.
+                WSPRRY_WAIT                    # Wait for WsprryPi to terminate
+                WSPRRY_KILL                    # Uncerimoneously kill WsprryPi (this may not work on Windows)
+                WSPRRY_STOP                    # Stop WsprryPI if running.
+        FCD:                            # Set FCDPro+ attributes using fcdctl program
+                BAND, band              # Set the FCDPro+ frequency to the WSPR band + IF offset.
+                LNA, gain               # Set the FCDPro+ LNA gain, 0 == off, 1 == on.
+                MIXER, gain             # Set the FCDPro+ MIXER gain, 0 == off, 1 == on.
+                IF, gain                # Set the FCDPro+ IF gain, 0-59 dB.
+                STATUS                  # Show status
 
 ***
 
@@ -178,7 +178,7 @@ PAUSE: 5
 MSG:
 MSG:
 
-MSG: \*\*Run WSPR RX using FCDPro+ IQ on 80m\*\*
+MSG: **Run WSPR RX using FCDPro+ IQ on 80m**
 MSG: Set FCDPro+ frequency. The IF offset is automatic for the selected band WSPR frequency.
 FCD: BAND, B_80
 MSG: Set WSPR running on 80m. WSPR details and IQ input must be pre-configured.
@@ -192,7 +192,7 @@ WSPR: CYCLES, 3
 MSG:
 MSG:
 
-MSG: \*\*Run WSPR RX using FCDPro+ IQ on 40m\*\*
+MSG: **Run WSPR RX using FCDPro+ IQ on 40m**
 MSG: Switch band to 40m (wait for WSPR to be IDLE)...
 WSPR: BAND, B_40
 MSG: Band switch completed
@@ -204,7 +204,7 @@ WSPR: CYCLES, 3
 MSG:
 MSG:
 
-MSG: \*\*Run WsprryPi TX on 80m\*\*
+MSG: **Run WsprryPi TX on 80m**
 MSG: Wait for completion if still running
 WSPRRY: WSPRRY_WAIT
 MSG: WsprryPi not running/exited
@@ -310,7 +310,7 @@ to start a new transmission while the last one is still running.
 Next we tell the loop controller to switch to the 160m loop and tune to a previously determined set point for the WSPR
 frequency. Then we switch in the 160m LPF and then start WsprryPi on 160m with two transmission gaps.
 
-MSG: \*\*Run WSPR RX using FCDPro+ IQ on 80m\*\*
+MSG: **Run WSPR RX using FCDPro+ IQ on 80m**
 MSG: Set FCDPro+ frequency. The IF offset is automatic for the selected band WSPR frequency.
 FCD: BAND, B_80
 MSG: Set WSPR running on 80m. WSPR details and IQ input must be pre-configured.
@@ -327,7 +327,7 @@ offset is automatically subtracted. We then tell WSPR to switch to the 80m band.
 receive cycle before switching and allowing the script to continue. We then turn on SPOT which tells WSPR to upload spots
 to WSPRNet. Finally we wait for WSPR to complete 3 receive cycles before the script continues.
 
-MSG: \*\*Run WSPR RX using FCDPro+ IQ on 40m\*\*
+MSG: **Run WSPR RX using FCDPro+ IQ on 40m**
 MSG: Switch band to 40m (wait for WSPR to be IDLE)...
 WSPR: BAND, B_40
 MSG: Band switch completed
@@ -338,7 +338,7 @@ WSPR: CYCLES, 3
 
 When WSPR completes its cycles on 80m we do the same on 40m and again wait for 3 cycles.
 
-MSG: \*\*Run WsprryPi TX on 80m\*\*
+MSG: **Run WsprryPi TX on 80m**
 MSG: Wait for completion if still running
 WSPRRY: WSPRRY_WAIT
 MSG: WsprryPi not running/exited
