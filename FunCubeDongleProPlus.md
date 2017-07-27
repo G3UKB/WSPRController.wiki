@@ -14,7 +14,7 @@ If you don't have 'git' on your system then -
 Install the USB driver -
 \> sudo apt-get install libusb-1.0-0-dev
 
-Set up dev rules for Funcube dongle pro and pro+ -
+Set up dev rules for Funcube dongle pro and pro+ -  
 \> wget https://raw.github.com/csete/qthid/master/funcube-dongle.rules  
 \> sudo cp funcube-dongle.rules /etc/udev/rules.d/  
 \> wget https://raw.github.com/csete/qthid/fcdpp/funcube-dongle-proplus.rules  
