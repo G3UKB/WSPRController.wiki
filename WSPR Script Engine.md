@@ -122,118 +122,118 @@ The following is an extract from the source code describing the command reportoi
 
 ***
 
-\#============================================
-\# wspr-seq-1.txt
-\# TX - 160m,            80m  
-\# RX -      80m, 40m,  
-\#============================================  
-
-MSG: Starting WSPR script
-
-MSG: Initialise WSPR program
-WSPR: INVOKE
-PAUSE: 5
-WSPR: IDLE, on
-WSPR: TX, off
-WSPR: POWER, 10.0, 0.1
-WSPR: SPOT, off
-PAUSE: 5
-
-MSG: Initialise WsprryPi
-WSPRRY: WSPRRY_OPTIONS, -s, -o
-WSPRRY: WSPRRY_CALLSIGN, G3UKB
-WSPRRY: WSPRRY_LOCATOR, IO92wf
-WSPRRY: WSPRRY_PWR, 10
-PAUSE: 3
-
-MSG: Initialise Loop Controller
-LOOP: LOOP_INIT, 100, 900, 40, 400
-PAUSE: 3
-
-MSG: Initialise FCDPro+
-FCD: LNA, off
-FCD: MIXER, off
-FCD: IF, 0
-PAUSE: 3
-
-MSG:
-MSG:
-
-MSG: Set up pre-conditions for sequence
-MSG: Set antenna route 'loop to RPi (WsprryPi TX output)'
-ANTENNA: SWITCH, A_LOOP, SS_WSPRRYPI
-MSG: Set antenna route 'EFD to FCDPro+ (FCDPro+ RX input)
-ANTENNA: SWITCH, A_EFD_80_10, SS_FCD_PRO_PLUS
-MSG: Put WSPR in run mode
-WSPR: IDLE, off
-
-MSG:
-MSG:
-
-MSG: Iterate sequence for ever, requires Ctrl C to terminate
-SEQ: -1
-MSG: -----------Starting sequence----------------
-MSG:
-MSG: **Run WsprryPi TX on 160m**
-MSG: Wait for WsprryPi completion if still running...
-WSPRRY: WSPRRY_WAIT
-MSG: WsprryPi not running/exited
-MSG: Tune loop for 160m WSPR frequency
-LOOP: LOOP_BAND, LOOP-160, 565
-LOOP: LOOP_ADJUST
-MSG: Set LPF to 160m
-LPF: LPF-160
-MSG: Run two TX sequences followed by 2 transmission gaps
-WSPRRY: WSPRRY_START, 160m, 0, 0, 160m, 0, 0
-PAUSE: 5
-
-MSG:
-MSG:
-
-MSG: **Run WSPR RX using FCDPro+ IQ on 80m**
-MSG: Set FCDPro+ frequency. The IF offset is automatic for the selected band WSPR frequency.
-FCD: BAND, B_80
-MSG: Set WSPR running on 80m. WSPR details and IQ input must be pre-configured.
-MSG: Switch band to 80m (wait for WSPR to be IDLE)...
-WSPR: BAND, B_80
-MSG: Band switch completed
-WSPR: SPOT, on
-MSG: Wait for 3 RX cycles
-WSPR: CYCLES, 3
-
-MSG:
-MSG:
-
-MSG: **Run WSPR RX using FCDPro+ IQ on 40m**
-MSG: Switch band to 40m (wait for WSPR to be IDLE)...
-WSPR: BAND, B_40
-MSG: Band switch completed
-MSG: Set FCDPro+ frequency. The frequency offset is automatic for the selected band WSPR frequency
-FCD: BAND, B_40
-MSG: Wait for 3 RX cycles
-WSPR: CYCLES, 3
-
-MSG:
-MSG:
-
-MSG: **Run WsprryPi TX on 80m**
-MSG: Wait for completion if still running
-WSPRRY: WSPRRY_WAIT
-MSG: WsprryPi not running/exited
-MSG: Tune loop for 80m WSPR frequency
-LOOP: LOOP_BAND, LOOP-80, 305
-LOOP: LOOP_ADJUST
-MSG: Set LPF to 80m
-LPF: LPF-80
-MSG: Run two TX sequences followed by 2 transmission gaps
-WSPRRY: WSPRRY_START, 80m, 0, 0, 80m, 0, 0
-PAUSE: 5
-
-MSG:
-MSG:
-
-ENDSEQ:
-COMPLETE:
+    #============================================
+    # wspr-seq-1.txt
+    # TX - 160m,            80m  
+    # RX -      80m, 40m,  
+    #============================================  
+    
+    MSG: Starting WSPR script
+    
+    MSG: Initialise WSPR program
+    WSPR: INVOKE
+    PAUSE: 5
+    WSPR: IDLE, on
+    WSPR: TX, off
+    WSPR: POWER, 10.0, 0.1
+    WSPR: SPOT, off
+    PAUSE: 5
+    
+    MSG: Initialise WsprryPi
+    WSPRRY: WSPRRY_OPTIONS, -s, -o
+    WSPRRY: WSPRRY_CALLSIGN, G3UKB
+    WSPRRY: WSPRRY_LOCATOR, IO92wf
+    WSPRRY: WSPRRY_PWR, 10
+    PAUSE: 3
+    
+    MSG: Initialise Loop Controller
+    LOOP: LOOP_INIT, 100, 900, 40, 400
+    PAUSE: 3
+    
+    MSG: Initialise FCDPro+
+    FCD: LNA, off
+    FCD: MIXER, off
+    FCD: IF, 0
+    PAUSE: 3
+    
+    MSG:
+    MSG:
+    
+    MSG: Set up pre-conditions for sequence
+    MSG: Set antenna route 'loop to RPi (WsprryPi TX output)'
+    ANTENNA: SWITCH, A_LOOP, SS_WSPRRYPI
+    MSG: Set antenna route 'EFD to FCDPro+ (FCDPro+ RX input)
+    ANTENNA: SWITCH, A_EFD_80_10, SS_FCD_PRO_PLUS
+    MSG: Put WSPR in run mode
+    WSPR: IDLE, off
+    
+    MSG:
+    MSG:
+    
+    MSG: Iterate sequence for ever, requires Ctrl C to terminate
+    SEQ: -1
+    MSG: -----------Starting sequence----------------
+    MSG:
+    MSG: **Run WsprryPi TX on 160m**
+    MSG: Wait for WsprryPi completion if still running...
+    WSPRRY: WSPRRY_WAIT
+    MSG: WsprryPi not running/exited
+    MSG: Tune loop for 160m WSPR frequency
+    LOOP: LOOP_BAND, LOOP-160, 565
+    LOOP: LOOP_ADJUST
+    MSG: Set LPF to 160m
+    LPF: LPF-160
+    MSG: Run two TX sequences followed by 2 transmission gaps
+    WSPRRY: WSPRRY_START, 160m, 0, 0, 160m, 0, 0
+    PAUSE: 5
+    
+    MSG:
+    MSG:
+    
+    MSG: **Run WSPR RX using FCDPro+ IQ on 80m**
+    MSG: Set FCDPro+ frequency. The IF offset is automatic for the selected band WSPR frequency.
+    FCD: BAND, B_80
+    MSG: Set WSPR running on 80m. WSPR details and IQ input must be pre-configured.
+    MSG: Switch band to 80m (wait for WSPR to be IDLE)...
+    WSPR: BAND, B_80
+    MSG: Band switch completed
+    WSPR: SPOT, on
+    MSG: Wait for 3 RX cycles
+    WSPR: CYCLES, 3
+    
+    MSG:
+    MSG:
+    
+    MSG: **Run WSPR RX using FCDPro+ IQ on 40m**
+    MSG: Switch band to 40m (wait for WSPR to be IDLE)...
+    WSPR: BAND, B_40
+    MSG: Band switch completed
+    MSG: Set FCDPro+ frequency. The frequency offset is automatic for the selected band WSPR frequency
+    FCD: BAND, B_40
+    MSG: Wait for 3 RX cycles
+    WSPR: CYCLES, 3
+    
+    MSG:
+    MSG:
+    
+    MSG: **Run WsprryPi TX on 80m**
+    MSG: Wait for completion if still running
+    WSPRRY: WSPRRY_WAIT
+    MSG: WsprryPi not running/exited
+    MSG: Tune loop for 80m WSPR frequency
+    LOOP: LOOP_BAND, LOOP-80, 305
+    LOOP: LOOP_ADJUST
+    MSG: Set LPF to 80m
+    LPF: LPF-80
+    MSG: Run two TX sequences followed by 2 transmission gaps
+    WSPRRY: WSPRRY_START, 80m, 0, 0, 80m, 0, 0
+    PAUSE: 5
+    
+    MSG:
+    MSG:
+    
+    ENDSEQ:
+    COMPLETE:
 
 ***
 
