@@ -243,97 +243,98 @@ First up is the MSG: command. This will print the message text, as its useful to
 particularly when its waiting for 'something' and when that 'something' has occurred. To output a blank line to indicate
 the start of a different section a MSG: command with no text can be used.
 
-MSG: Initialise WSPR program
-WSPR: INVOKE
-PAUSE: 5
-WSPR: IDLE, on
-WSPR: TX, off
-WSPR: POWER, 10.0, 0.1
-WSPR: SPOT, off
-PAUSE: 5
+    MSG: Initialise WSPR program
+    WSPR: INVOKE
+    PAUSE: 5
+    WSPR: IDLE, on
+    WSPR: TX, off
+    WSPR: POWER, 10.0, 0.1
+    WSPR: SPOT, off
+    PAUSE: 5
 
 This section first invokes the WSPR program and waits 5s for it to establish. It then sets the WSPR initial condition by
 setting IDLE on, TX off  and SPOT off, in other words in a ready but not running state. We have TX off because we are not
 going to use WSPR to do the transmission. The POWER setting is actually not used as its only relevant if WSPR is transmitting
 . What it would do in this case is tell WSPR that the transmitter is set for a maximum output of 10w but we only want to
-output 0.1w. This will then set the drive level from WSPR appropriately to keep the output down to 0.1 w. Its worth
+output 0.1w. This will then set the drive level from WSPR appropriately to keep the output down to 0.1w. Its worth
 mentioning that the modifications to WSPR include automatic level control such that when switching bands the receive level
-will automatically adjust to around 0db and checked every second so manual intervention is not necessary.  Finally we wait
+will automatically adjust to around 0db and checked every second so manual intervention is not necessary. Finally we wait
 5s just to make the output more readable.
 
-MSG: Initialise WsprryPi
-WSPRRY: WSPRRY_OPTIONS, -s, -o
-WSPRRY: WSPRRY_CALLSIGN, G3UKB
-WSPRRY: WSPRRY_LOCATOR, IO92wf
-WSPRRY: WSPRRY_PWR, 10
-PAUSE: 3
+    MSG: Initialise WsprryPi
+    WSPRRY: WSPRRY_OPTIONS, -s, -o
+    WSPRRY: WSPRRY_CALLSIGN, G3UKB
+    WSPRRY: WSPRRY_LOCATOR, IO92wf
+    WSPRRY: WSPRRY_PWR, 10
+    PAUSE: 3
 
 This section initialises the fixed parameters that will be sent by WsprryPI. In this case we ask for (-s) self-calibration
 via NTP and (-o) add a random frequency offset to each transmission. I then set my callsign and locator and finally the
-power which is 10dBm. Finally we wait 3s just to make the output more readable.
+power which is 10dBm. We wait 3s just to make the output more readable.
 
-MSG: Initialise Loop Controller
-LOOP: LOOP_INIT, 20, 900, 40, 400
-PAUSE: 3
+    MSG: Initialise Loop Controller
+    LOOP: LOOP_INIT, 20, 900, 40, 400
+    PAUSE: 3
 
-This above section initialises my loop controller. This was described, or at least the variable capacitor and its automation
-in RadCom.
+This above section initialises my loop controller.
 
-MSG: Initialise FCDPro+
-FCD: LNA, off
-FCD: MIXER, off
-FCD: IF, 0
-PAUSE: 3
+    MSG: Initialise FCDPro+
+    FCD: LNA, off
+    FCD: MIXER, off
+    FCD: IF, 0
+    PAUSE: 3
 
 This section initialises the FCDPro+ and simply sets all gains to minimum.
 
-MSG: Set up pre-conditions for sequence
-MSG: Set antenna route 'loop to RPi (WsprryPi TX output)'
-ANTENNA: A_LOOP, SS_WSPRRYPI
-MSG: Set antenna route 'EFD to FCDPro+ (FCDPro+ RX input)
-ANTENNA: A_EFD_80_10, SS_FCD_PRO_PLUS
-MSG: Put WSPR in run mode
-WSPR: IDLE, off
+    MSG: Set up pre-conditions for sequence
+    MSG: Set antenna route 'loop to RPi (WsprryPi TX output)'
+    ANTENNA: A_LOOP, SS_WSPRRYPI
+    MSG: Set antenna route 'EFD to FCDPro+ (FCDPro+ RX input)
+    ANTENNA: A_EFD_80_10, SS_FCD_PRO_PLUS
+    MSG: Put WSPR in run mode
+    WSPR: IDLE, off
 
 Getting ready to run a sequence of commands this section sets up the pre-conditions. The two ANTENNA commands set up routes
-within my antenna switch between my loop controller and the RPi and between my 80-10m wire antenna and the FCDPro+. The
-antenna controller is fully described in [Ref:11]. Finally this starts WSPR receiving by turning off IDLE.
+within my antenna switch between my loop controller and the RPi and between my 80-10m wire antenna and the FCDPro+. Finally
+this starts WSPR receiving by turning off IDLE.
 
 We now have 3 sections which are executed in a continuous loop between 'SEQ -1' and ENDSEQ. Taking each of these in turn.
 
-MSG: Iterate sequence for ever, requires Ctrl C to terminate
-SEQ: -1
-MSG: -----------Starting sequence----------------
-MSG:
-MSG: **Run WsprryPi TX on 160m**
-MSG: Wait for WsprryPi completion if still running...
-WSPRRY: WSPRRY_WAIT
-MSG: WsprryPi not running/exited
-MSG: Tune loop for 160m WSPR frequency
-LOOP: LOOP_BAND, LOOP-160, 33
-MSG: Set LPF to 160m
-LPF: LPF-160
-MSG: Run two TX sequences followed by 2 transmission gaps
-WSPRRY: WSPRRY_START, 160m, 0, 0, 160m, 0, 0
-PAUSE: 5
+    MSG: Iterate sequence for ever, requires Ctrl C to terminate
+    SEQ: -1
+    MSG: -----------Starting sequence----------------
+    MSG:
+    MSG: **Run WsprryPi TX on 160m**
+    MSG: Wait for WsprryPi completion if still running...
+    WSPRRY: WSPRRY_WAIT
+    MSG: WsprryPi not running/exited
+    MSG: Tune loop for 160m WSPR frequency
+    LOOP: LOOP_BAND, LOOP-160, 33
+    LOOP: LOOP_ADJUST
+    MSG: Set LPF to 160m
+    LPF: LPF-160
+    MSG: Run two TX sequences followed by 2 transmission gaps
+    WSPRRY: WSPRRY_START, 160m, 0, 0, 160m, 0, 0
+    PAUSE: 5
 
 This section, as the MSG indicates is a transmitting section on 160m. We first WSPRRY_WAIT which will wait for WsprryPi to
 complete if running. Clearly the first time through it won't be but on subsequent iterations it could be so we don't want
 to start a new transmission while the last one is still running.
 
 Next we tell the loop controller to switch to the 160m loop and tune to a previously determined set point for the WSPR
-frequency. Then we switch in the 160m LPF and then start WsprryPi on 160m with two transmission gaps.
+frequency. The LOOP: LOOP_ADJUST switches the antenna to the VNA and does a fine tune for minimum SWR.Then we switch
+in the 160m LPF and then start WsprryPi on 160m with two transmission gaps.
 
-MSG: **Run WSPR RX using FCDPro+ IQ on 80m**
-MSG: Set FCDPro+ frequency. The IF offset is automatic for the selected band WSPR frequency.
-FCD: BAND, B_80
-MSG: Set WSPR running on 80m. WSPR details and IQ input must be pre-configured.
-MSG: Switch band to 80m (wait for WSPR to be IDLE)...
-WSPR: BAND, B_80
-MSG: Band switch completed
-WSPR: SPOT, on
-MSG: Wait for 3 RX cycles
-WSPR: CYCLES, 3
+    MSG: **Run WSPR RX using FCDPro+ IQ on 80m**
+    MSG: Set FCDPro+ frequency. The IF offset is automatic for the selected band WSPR frequency.
+    FCD: BAND, B_80
+    MSG: Set WSPR running on 80m. WSPR details and IQ input must be pre-configured.
+    MSG: Switch band to 80m (wait for WSPR to be IDLE)...
+    WSPR: BAND, B_80
+    MSG: Band switch completed
+    WSPR: SPOT, on
+    MSG: Wait for 3 RX cycles
+    WSPR: CYCLES, 3
 
 While WsprryPi is transmitting on 160m we can receive on another band without risk of blocking as the TX power is very low
 and the antennas are well separated. In this section then we set FDCDPro+ frequency to the 80m WSPR frequency. The 12KHz IF
@@ -341,34 +342,35 @@ offset is automatically subtracted. We then tell WSPR to switch to the 80m band.
 receive cycle before switching and allowing the script to continue. We then turn on SPOT which tells WSPR to upload spots
 to WSPRNet. Finally we wait for WSPR to complete 3 receive cycles before the script continues.
 
-MSG: **Run WSPR RX using FCDPro+ IQ on 40m**
-MSG: Switch band to 40m (wait for WSPR to be IDLE)...
-WSPR: BAND, B_40
-MSG: Band switch completed
-MSG: Set FCDPro+ frequency. The frequency offset is automatic for the selected band WSPR frequency
-FCD: BAND, B_40
-MSG: Wait for 3 RX cycles
-WSPR: CYCLES, 3
+    MSG: **Run WSPR RX using FCDPro+ IQ on 40m**
+    MSG: Switch band to 40m (wait for WSPR to be IDLE)...
+    WSPR: BAND, B_40
+    MSG: Band switch completed
+    MSG: Set FCDPro+ frequency. The frequency offset is automatic for the selected band WSPR frequency
+    FCD: BAND, B_40
+    MSG: Wait for 3 RX cycles
+    WSPR: CYCLES, 3
 
 When WSPR completes its cycles on 80m we do the same on 40m and again wait for 3 cycles.
 
-MSG: **Run WsprryPi TX on 80m**
-MSG: Wait for completion if still running
-WSPRRY: WSPRRY_WAIT
-MSG: WsprryPi not running/exited
-MSG: Tune loop for 80m WSPR frequency
-LOOP: LOOP_BAND, LOOP-80, 18
-MSG: Set LPF to 80m
-LPF: LPF-80
-MSG: Run one TX sequence followed by 2 transmission gaps
-WSPRRY: WSPRRY_START, 80m, 0, 0
-PAUSE: 5
+    MSG: **Run WsprryPi TX on 80m**
+    MSG: Wait for completion if still running
+    WSPRRY: WSPRRY_WAIT
+    MSG: WsprryPi not running/exited
+    MSG: Tune loop for 80m WSPR frequency
+    LOOP: LOOP_BAND, LOOP-80, 18
+    LOOP: LOOP_ADJUST
+    MSG: Set LPF to 80m
+    LPF: LPF-80
+    MSG: Run one TX sequence followed by 2 transmission gaps
+    WSPRRY: WSPRRY_START, 80m, 0, 0
+    PAUSE: 5
 
 In the final section we switch transmission to 80m as we know WSPR is now receiving on 40m so there is no conflict. Once
 complete the whole thing repeats for ever. In this case we need to Ctrl+C to stop the script.
 
 This was a fairly simple script but I think it can be seen the we could have many more bands involved as well as external
-radio equipment on CAT control. We can set several loops and nest loops if required. We can also have timed sections, for
+radio equipment on CAT control. We can set several iteration loops and nest loops if required. We can also have timed sections, for
 example a 160m timed section could be run only during the evening. The main thing is to ensure that synchronisation is
 included at appropriate points to avoid conflicts.
 
