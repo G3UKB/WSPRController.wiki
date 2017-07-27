@@ -25,7 +25,7 @@ Comment lines start with a # and may be interspersed freely in the script. Blank
 The following is an extract from the source code describing the command reportoir of the script engine.
   
 ***
-<
+"
     Command lines are of this form:
         Major command: [Params | Minor command] [param, param, ...]
         Minor command/params are comma separated
@@ -116,7 +116,7 @@ The following is an extract from the source code describing the command reportoi
                 MIXER, gain             # Set the FCDPro+ MIXER gain, 0 == off, 1 == on.
                 IF, gain                # Set the FCDPro+ IF gain, 0-59 dB.
                 STATUS                  # Show status
->
+"
 
 ***
 
