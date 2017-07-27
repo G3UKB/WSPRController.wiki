@@ -2,7 +2,7 @@
 
 For the TX side this option currently uses the JamesP6000 branch of WsprryPi. This clever piece of software uses the RPi PWM
 peripheral to time the frequency transitions. It outputs around 10mW (+10dBm) and if you have never tried such low power you
-will be surprised how far it can get, as always of course, dependent on the antenna you use. There are some do's and don'ts
+will be surprised how far it can get, as always of course, dependent on the antenna you use. There are some dos and dont's
 around the usage and a good read of the information on the site is a must before attempting to transmit. In essence the most
 important points are to use a good quality adequate power supply, and to always use a blocking capacitor, and a low pass
 filter for every band you intend to use.
@@ -14,10 +14,10 @@ relays do not take much current and they are 5v (if you have the 5v module) so t
 link to the far side of the board should be set for internal power and VDD and GND connections made to the RPi. The
 connections are arranged to give minimum cable lengths as ideally these relays should be much closer to the switching points.
 
-Band   Relay ID   GPIO pins
-160m   3, 6       13, 21
-80m    2, 5       6, 20
-40m    1, 4       5, 26
+Band   Relay ID   GPIO pins  
+160m   3, 6       13, 21  
+80m    2, 5       6, 20  
+40m    1, 4       5, 26  
 
 **Installing the software:**
 

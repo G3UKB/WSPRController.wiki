@@ -5,27 +5,27 @@ a text file containing commands to be executed. The capabilities of this are qui
 the future. I can only give a fairly brief introduction in this article as the script file can be complex and there are many
 possible permutations.
 
-Firstly to run a script file simply do the following. You may want to put this is a shell script so you can do a one click
+Firstly to run a script file simply do the following. You may want to put this in a shell script so you can do a one click
 startup.
 
 Move to the Projects/WSPRController/python/controller directory:  
 \> cd Projects/WSPRController/python/controller  
 
-Execute the program with a given script file:  
+Execute the program with a given script file (note - use python3):  
 \> python3 wsprauto.py ../scripts/wspr-seq-1.txt  
 
-There are two sample script files in the /scripts directory. One is a test script wspr-test.txt. This is a good file to try,
+There are a number of sample script files in the /scripts directory. One is a test script wspr-test.txt. This is a good file to try,
 especially for initial testing as it contains a set of commands for each category. All the commands are commented out except
 the final COMPLETE: so you can uncomment and try each command and combination. The commands are not intended to provide RX or
 TX operation, although some do, but rather to test correct operation at the command level.
 
-The second file  wspr-seq-1.txt does provide both RX and TX operation. The full file is shown below. At the top of the file
-there is a comment section which explains every command and it is useful to keep this section at the top of every script file.
+The other files wspr-seq-n.txt provide both RX and TX operation. See the top of the file for the rig, freq, antenna combinations used.
 Comment lines start with a # and may be interspersed freely in the script. Blank lines are ignored.
 
 The following is an extract from the source code describing the command reportoir of the script engine.
   
 ***
+<
     Command lines are of this form:
         Major command: [Params | Minor command] [param, param, ...]
         Minor command/params are comma separated
@@ -92,6 +92,11 @@ The following is an extract from the source code describing the command reportoi
         WSPR:   INVOKE                  # Invoke WSPR if not running. Must be running before any other WSPR command.
                 RESET                   # Reset
                 IDLE, on|off            # Set idle on/off, i.e stop RX/TX
+                IQ, on|off              # Set IQ mode on/off. Must match audio selection.
+                AUDIOIN, <descriptor>   # Set audio in to value of <descriptor>
+                                            Must be same as value in dropdown i.e. '4 Microphone (4- USB Audio CODEC)'
+                AUDIOOUT, <descriptor>  # Set audio out to value of <descriptor>
+                                            Must be same as value in dropdown i.e. '11 Speakers (4- USB Audio CODEC )'
                 BAND, B_160 etc ...     # Set band for reporting
                 TX, on|off              # Set TX to 20% or 0%
                 POWER, nn.nn, nn.nn     # Available, required. Adjust power output when using external radio TX
@@ -111,12 +116,21 @@ The following is an extract from the source code describing the command reportoi
                 MIXER, gain             # Set the FCDPro+ MIXER gain, 0 == off, 1 == on.
                 IF, gain                # Set the FCDPro+ IF gain, 0-59 dB.
                 STATUS                  # Show status
+>
 
 ***
 
-## Example Script
+## Example Scripts
 
 ***
+
+<
+#============================================
+# wspr-seq-1.txt
+# TX - 160m,            80m  
+# RX -      80m, 40m,  
+#============================================  
+
 MSG: Starting WSPR script
 
 MSG: Initialise WSPR program
@@ -136,7 +150,7 @@ WSPRRY: WSPRRY_PWR, 10
 PAUSE: 3
 
 MSG: Initialise Loop Controller
-LOOP: LOOP_INIT, 20, 900, 40, 400
+LOOP: LOOP_INIT, 100, 900, 40, 400
 PAUSE: 3
 
 MSG: Initialise FCDPro+
@@ -150,9 +164,9 @@ MSG:
 
 MSG: Set up pre-conditions for sequence
 MSG: Set antenna route 'loop to RPi (WsprryPi TX output)'
-ANTENNA: A_LOOP, SS_WSPRRYPI
+ANTENNA: SWITCH, A_LOOP, SS_WSPRRYPI
 MSG: Set antenna route 'EFD to FCDPro+ (FCDPro+ RX input)
-ANTENNA: A_EFD_80_10, SS_FCD_PRO_PLUS
+ANTENNA: SWITCH, A_EFD_80_10, SS_FCD_PRO_PLUS
 MSG: Put WSPR in run mode
 WSPR: IDLE, off
 
@@ -168,11 +182,12 @@ MSG: Wait for WsprryPi completion if still running...
 WSPRRY: WSPRRY_WAIT
 MSG: WsprryPi not running/exited
 MSG: Tune loop for 160m WSPR frequency
-LOOP: LOOP_BAND, LOOP-160, 33
+LOOP: LOOP_BAND, LOOP-160, 565
+LOOP: LOOP_ADJUST
 MSG: Set LPF to 160m
 LPF: LPF-160
-MSG: Run one TX sequence followed by 2 transmission gaps
-WSPRRY: WSPRRY_START, 160m, 0, 0
+MSG: Run two TX sequences followed by 2 transmission gaps
+WSPRRY: WSPRRY_START, 160m, 0, 0, 160m, 0, 0
 PAUSE: 5
 
 MSG:
@@ -209,11 +224,12 @@ MSG: Wait for completion if still running
 WSPRRY: WSPRRY_WAIT
 MSG: WsprryPi not running/exited
 MSG: Tune loop for 80m WSPR frequency
-LOOP: LOOP_BAND, LOOP-80, 18
+LOOP: LOOP_BAND, LOOP-80, 305
+LOOP: LOOP_ADJUST
 MSG: Set LPF to 80m
 LPF: LPF-80
-MSG: Run one TX sequence followed by 2 transmission gaps
-WSPRRY: WSPRRY_START, 80m, 0, 0
+MSG: Run two TX sequences followed by 2 transmission gaps
+WSPRRY: WSPRRY_START, 80m, 0, 0, 80m, 0, 0
 PAUSE: 5
 
 MSG:
@@ -221,6 +237,8 @@ MSG:
 
 ENDSEQ:
 COMPLETE:
+>
+
 ***
 
 Lets take a walk through this file as it does contain a good cross-section of commands.

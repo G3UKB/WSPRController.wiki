@@ -1,11 +1,10 @@
 # K1JT WSPR
 
-The K1JT WSPR program is the default go-to program for most operators [Ref: 7].  If you install this program on Windows you
+The K1JT WSPR program is the default go-to program for most operators. If you install this program on Windows you
 will end up with a Windows executable, however, this hides the fact that the program is actually a Python user interface
 talking to a Python extension (C/C++) which does the heavy work like encoding and decoding. When built and installed on the
 RPi the Python user interface can be run directly as a Python script and this is the approach I take. I have modified the
-Python code such that all necessary WSPR functions can be controlled externally from my script over a protocol known as UDP,
-but more on that later.
+Python code such that all necessary WSPR functions can be controlled externally from my script over the UDP protocol.
 
 Building and installing WSPR takes the lions share of the commands. If you can achieve that the rest should be a breeze.
 It does not matter if the following means nothing to you just type the commands in sequence into a command window.
@@ -37,7 +36,7 @@ then WSPR will be placed in /home/pi/wspr.
 You may get some warnings running these commands but providing there are no errors you should be fine.
 
 **Configure WSPR:**   
->./configure --with-portaudio-include-dir=/usr/include –with-portaudio-lib-dir=/usr/lib/arm-linux-gnueabihf  
+\>./configure --with-portaudio-include-dir=/usr/include –with-portaudio-lib-dir=/usr/lib/arm-linux-gnueabihf  
 
 **Build WSPR (ignore manpage errors):**  
 \>sudo make  
