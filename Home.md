@@ -7,8 +7,8 @@ bands of interest. Filter switching if required can be achieved by a relay board
 Subsequent pages are split into the following topics.
 
 1. Preparing the RPi.
-2. Building, installing annd running K1JT WSPR program.
-3. Preparing the FCDPro+ and installing and running associated programs.
-4. Building, installing and running the WsprryPi WSPR RPi program.
+2. Building, installing and running K1JT WSPR program.
+3. Building, installing and running the WsprryPi WSPR RPi program.
+4. Preparing the FCDPro+ and installing and running associated programs.
 5. Installing, configuring and running the WSPR Script Engine with example scripts.
 6. Control of ancilliary hardware, antenna/rig switch, antenna tuners and CAT control.
