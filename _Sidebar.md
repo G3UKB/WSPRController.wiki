@@ -1,10 +1,8 @@
-Home  
+Home 
+*** 
 RPi Preparation  
 K1TJ WSPR Installation  
 WSPR RPi Transmission - WsprryPi 
 FunCubeDonglePro+ Installation  
 WSPR Script Engine  
 Ancillary and External Hardware  
-
-
-
