@@ -1,6 +1,6 @@
 Home 
 *** 
-* [RPi Preparation](RPiPrep.md) 
+* [RPi Preparation](RPiPrep) 
 * K1TJ WSPR Installation  
 * WSPR RPi Transmission - WsprryPi 
 * FunCubeDonglePro+ Installation  
